@@ -80,7 +80,7 @@ async function seedDatabase() {
   const clientPassword = await bcrypt.hash("client123", 12);
 
   const admin = clientRepo.create({
-    email: "admin@expanders360.com",
+    email: "admin@expanders360.com", // حساب ادمن
     password: adminPassword,
     company_name: "Expanders360",
     contact_email: "admin@expanders360.com",
