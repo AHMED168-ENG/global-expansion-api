@@ -1,0 +1,23 @@
+// src/app.controller.ts
+import { Controller, Get } from "@nestjs/common";
+import { AppService } from "./app.service";
+
+@Controller()
+export class AppController {
+  constructor(private readonly appService: AppService) {}
+
+  @Get()
+  getRoot() {
+    return this.appService.getWelcomeMessage();
+  }
+
+  @Get("health")
+  getHealth() {
+    return this.appService.getHealthCheck();
+  }
+
+  @Get("api-info")
+  getApiInfo() {
+    return this.appService.getApiInfo();
+  }
+}
